@@ -1,0 +1,21 @@
+# Qodo Merge 开源版（PR-Agent）仓库配置：只写覆盖项，其余用官方默认值。
+# 模型：DeepSeek V4.1 Flash（API 模型名 deepseek-flash，经 LiteLLM 的 deepseek/ 前缀调用）
+[config]
+model = "deepseek/deepseek-flash"
+# 弱模型也指到 DeepSeek：否则辅助任务（PR 描述/分类）会回落 OpenAI 并因无 key 报 401
+model_weak = "deepseek/deepseek-flash"
+fallback_models = []
+response_language = "zh-CN"
+
+[pr_reviewer]
+num_max_findings = 8
+require_tests_review = false
+extra_instructions = """
+- 评审意见用简体中文，代码注释用中文。
+- 项目是音游（Timeline.Game 是 PublishAot + InvariantGlobalization，注意 AOT/裁剪兼容性：
+  避免运行时反射、动态代码生成与不可裁剪的依赖）。
+- 重点检查：UI 控件布局/输入/渲染、资源加载与释放（IDisposable、文件/纹理句柄）、
+  并发与线程安全、跨平台差异（Windows / Linux / Android / iOS / macOS）、.NET 10 兼容性、
+  与 Line.Framework 包版本（LineFrameworkVersion）的一致性。
+- 不引入新的第三方依赖除非确实必要；仓库无单元测试工程，不要求新建测试项目。
+"""
